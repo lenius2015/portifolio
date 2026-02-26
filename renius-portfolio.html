@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renius Dionizi — Full Stack Developer & System Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04090F;--bg2:#07111C;--bg3:#0B1A2A;--blue:#0EA5E9;--blue3:#7DD3FC;--accent:#00FFD1;--text:#F0F8FF;--text2:#94A3B8;--text3:#64748B;--border:rgba(14,165,233,0.15);--glass:rgba(14,165,233,0.06);--glow:0 0 30px rgba(14,165,233,0.3);--glow2:0 0 60px rgba(14,165,233,0.15);--r:16px}
+[data-theme="light"]{--bg:#F0F8FF;--bg2:#E8F4FE;--bg3:#DAEEFB;--text:#0F172A;--text2:#334155;--text3:#64748B;--border:rgba(14,165,233,0.2);--glass:rgba(14,165,233,0.05)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+#loader{position:fixed;inset:0;background:var(--bg);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;transition:opacity 0.5s}
+.logo-text{font-family:'Syne',sans-serif;font-size:clamp(32px,5vw,56px);font-weight:800;letter-spacing:-2px}
+.logo-text span{color:var(--blue)}
+#loader-bar{width:200px;height:2px;background:var(--bg3);border-radius:2px;overflow:hidden}
+#loader-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--accent));border-radius:2px;width:0;animation:load 1.8s ease forwards}
+@keyframes load{to{width:100%}}
+.loader-sub{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text3);animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 6vw;display:flex;align-items:center;justify-content:space-between;background:rgba(4,9,15,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;letter-spacing:-0.5px}
+.nav-logo span{color:var(--blue)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--text2);font-size:14px;font-weight:500;transition:color 0.2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--accent);transition:width 0.3s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex;gap:12px;align-items:center}
+.theme-toggle{background:var(--glass);border:1px solid var(--border);color:var(--text);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:16px;transition:all 0.3s}
+.theme-toggle:hover{background:var(--blue);color:white}
+.lang-toggle{background:var(--glass);border:1px solid var(--border);color:var(--blue);padding:8px 16px;border-radius:50px;cursor:pointer;font-size:13px;font-weight:600;font-family:'JetBrains Mono',monospace;transition:all 0.3s}
+.lang-toggle:hover{background:var(--blue);color:white}
+#bg-canvas{position:fixed;inset:0;z-index:0;opacity:0.4;pointer-events:none}
+section{position:relative;z-index:1;padding:120px 6vw}
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:120px}
+.hero-label{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);letter-spacing:3px;text-transform:uppercase;margin-bottom:24px;opacity:0;animation:fadeUp 0.6s 2s ease forwards}
+.hero-name{font-family:'Syne',sans-serif;font-size:clamp(48px,8vw,100px);font-weight:800;line-height:0.95;letter-spacing:-3px;margin-bottom:24px;opacity:0;animation:fadeUp 0.6s 2.1s ease forwards}
+.hero-name .line2{display:block;color:var(--blue);text-shadow:var(--glow)}
+.hero-tagline{font-size:clamp(16px,2vw,22px);color:var(--text2);max-width:540px;line-height:1.6;margin-bottom:40px;opacity:0;animation:fadeUp 0.6s 2.3s ease forwards}
+#typed-text{color:var(--accent)}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:fadeUp 0.6s 2.5s ease forwards}
+.btn-primary{background:var(--blue);color:white;padding:14px 32px;border-radius:50px;border:none;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;transition:all 0.3s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:var(--accent);color:var(--bg);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--text);padding:14px 32px;border-radius:50px;border:1px solid var(--border);cursor:pointer;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;transition:all 0.3s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+.btn-hire{background:linear-gradient(135deg,var(--accent),var(--blue));color:var(--bg);padding:14px 32px;border-radius:50px;border:none;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;transition:all 0.3s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-hire:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(0,255,209,0.4)}
+.hero-stats{display:flex;gap:40px;margin-top:60px;opacity:0;animation:fadeUp 0.6s 2.7s ease forwards}
+.stat{text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--blue)}
+.stat-label{font-size:12px;color:var(--text3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.sec-header{text-align:center;margin-bottom:80px}
+.sec-label{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);letter-spacing:4px;text-transform:uppercase;margin-bottom:16px;display:block}
+.sec-title{font-family:'Syne',sans-serif;font-size:clamp(32px,5vw,56px);font-weight:800;letter-spacing:-2px;line-height:1.1}
+.sec-title span{color:var(--blue)}
+.sec-line{width:60px;height:2px;background:linear-gradient(90deg,var(--blue),var(--accent));margin:20px auto 0;border-radius:2px}
+#about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.photo-frame{width:100%;aspect-ratio:4/5;background:var(--bg3);border-radius:24px;border:1px solid var(--border);overflow:hidden;position:relative}
+.photo-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;height:100%;position:absolute;inset:0;background:var(--bg3)}
+.photo-badge{position:absolute;bottom:-20px;right:-20px;background:var(--blue);color:white;padding:16px 24px;border-radius:16px;font-weight:700;text-align:center;box-shadow:var(--glow)}
+.about-text{color:var(--text2);line-height:1.8;font-size:16px;margin-bottom:32px}
+.highlight-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
+.h-card{background:var(--glass);border:1px solid var(--border);border-radius:var(--r);padding:20px 16px;text-align:center;transition:all 0.3s;cursor:default}
+.h-card:hover{border-color:var(--blue);transform:translateY(-4px);background:rgba(14,165,233,0.1)}
+.h-card-icon{font-size:28px;margin-bottom:10px}
+.h-card-title{font-size:13px;font-weight:600;color:var(--text2)}
+.about-tags{display:flex;flex-wrap:wrap;gap:10px}
+.tag{background:var(--glass);border:1px solid var(--border);color:var(--blue);padding:6px 14px;border-radius:50px;font-size:13px;font-family:'JetBrains Mono',monospace}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.skill-cat{background:var(--bg2);border:1px solid var(--border);border-radius:24px;padding:32px;transition:all 0.3s}
+.skill-cat:hover{border-color:var(--blue);box-shadow:var(--glow2)}
+.skill-cat-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:24px;display:flex;align-items:center;gap:10px}
+.skill-cat-title span{color:var(--accent)}
+.skill-item{margin-bottom:16px}
+.skill-name{display:flex;justify-content:space-between;font-size:14px;color:var(--text2);margin-bottom:6px}
+.skill-name b{color:var(--text);font-weight:600}
+.skill-bar{height:4px;background:var(--bg3);border-radius:4px;overflow:hidden}
+.skill-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--accent));border-radius:4px;width:0;transition:width 1.5s ease}
+#projects{background:var(--bg2)}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.project-card{background:var(--bg3);border:1px solid var(--border);border-radius:24px;overflow:hidden;transition:all 0.4s;position:relative;cursor:pointer}
+.project-card:hover{transform:translateY(-8px);border-color:var(--blue);box-shadow:0 20px 60px rgba(14,165,233,0.2)}
+.project-card:hover .project-overlay{opacity:1}
+.project-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:60px;position:relative}
+.project-overlay{position:absolute;inset:0;background:rgba(14,165,233,0.92);display:flex;align-items:center;justify-content:center;gap:12px;opacity:0;transition:opacity 0.3s}
+.project-body{padding:24px}
+.project-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:8px}
+.project-desc{font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:16px}
+.project-tech{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.tech-badge{background:var(--glass);border:1px solid var(--border);color:var(--blue3);padding:3px 10px;border-radius:50px;font-size:11px;font-family:'JetBrains Mono',monospace}
+.project-links{display:flex;gap:10px}
+.btn-sm{padding:8px 16px;border-radius:50px;border:none;cursor:pointer;font-size:13px;font-weight:600;font-family:'Space Grotesk',sans-serif;transition:all 0.2s;text-decoration:none}
+.btn-sm.primary{background:var(--blue);color:white}
+.btn-sm.outline{background:transparent;border:1px solid var(--border);color:var(--text2)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.service-card{background:var(--bg2);border:1px solid var(--border);border-radius:24px;padding:40px 32px;transition:all 0.4s;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--accent));transform:scaleX(0);transform-origin:left;transition:transform 0.4s}
+.service-card:hover{border-color:var(--blue);box-shadow:var(--glow2);transform:translateY(-4px)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-icon{width:56px;height:56px;background:rgba(14,165,233,0.15);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:24px}
+.service-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:12px}
+.service-desc{color:var(--text2);font-size:14px;line-height:1.7}
+#experience{background:var(--bg2)}
+.timeline{position:relative;max-width:700px;margin:0 auto}
+.timeline::before{content:'';position:absolute;left:20px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--blue),var(--accent),transparent)}
+.timeline-item{display:flex;gap:32px;margin-bottom:48px}
+.timeline-dot{width:40px;height:40px;min-width:40px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:var(--glow);z-index:1}
+.timeline-content{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:28px;flex:1;transition:all 0.3s}
+.timeline-content:hover{border-color:var(--blue)}
+.timeline-date{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.timeline-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:8px}
+.timeline-sub{font-size:14px;color:var(--blue);margin-bottom:12px}
+.timeline-desc{font-size:14px;color:var(--text2);line-height:1.6}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.contact-info h3{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;margin-bottom:16px}
+.contact-info p{color:var(--text2);line-height:1.7;margin-bottom:40px}
+.contact-items{display:flex;flex-direction:column;gap:20px}
+.contact-item{display:flex;align-items:center;gap:16px}
+.contact-icon{width:48px;height:48px;background:var(--glass);border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.contact-item-label{font-size:12px;color:var(--text3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px}
+.contact-item-value{font-size:15px;color:var(--text);font-weight:500}
+.socials{display:flex;gap:12px;margin-top:32px}
+.social-btn{width:44px;height:44px;background:var(--glass);border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;transition:all 0.3s;text-decoration:none}
+.social-btn:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-2px)}
+.contact-form{background:var(--bg2);border:1px solid var(--border);border-radius:24px;padding:40px}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:13px;color:var(--text2);margin-bottom:8px;font-weight:500}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:14px 16px;border-radius:12px;font-family:'Space Grotesk',sans-serif;font-size:14px;transition:all 0.3s;outline:none;resize:none}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(14,165,233,0.1)}
+.form-group textarea{height:120px}
+.form-group select option{background:var(--bg2)}
+.ai-suggestion{background:rgba(0,255,209,0.05);border:1px solid rgba(0,255,209,0.2);border-radius:12px;padding:12px 16px;margin-top:8px;font-size:13px;color:var(--accent);display:none}
+#ai-widget{position:fixed;bottom:100px;right:24px;z-index:500}
+#ai-toggle{width:60px;height:60px;background:linear-gradient(135deg,var(--blue),var(--accent));border-radius:50%;border:none;cursor:pointer;font-size:24px;box-shadow:0 8px 30px rgba(14,165,233,0.4);transition:all 0.3s;display:flex;align-items:center;justify-content:center;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 8px 30px rgba(14,165,233,0.4)}50%{box-shadow:0 8px 50px rgba(0,255,209,0.6)}}
+#ai-toggle:hover{transform:scale(1.1)}
+#ai-chat{position:absolute;bottom:76px;right:0;width:360px;background:var(--bg2);border:1px solid var(--border);border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.5);display:none;flex-direction:column;max-height:500px}
+#ai-chat.open{display:flex}
+.ai-header{padding:20px 20px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.ai-avatar{width:40px;height:40px;background:linear-gradient(135deg,var(--blue),var(--accent));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.ai-name{font-weight:700;font-size:15px}
+.ai-status{font-size:12px;color:var(--accent);display:flex;align-items:center;gap:4px}
+.ai-status::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;display:inline-block;animation:blink 1.5s infinite}
+.ai-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;min-height:200px}
+.ai-msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.5}
+.ai-msg.bot{background:var(--glass);border:1px solid var(--border);color:var(--text);border-radius:4px 14px 14px 14px;align-self:flex-start}
+.ai-msg.user{background:var(--blue);color:white;border-radius:14px 14px 4px 14px;align-self:flex-end}
+.ai-quick{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap}
+.ai-quick-btn{background:var(--glass);border:1px solid var(--border);color:var(--blue);padding:6px 12px;border-radius:50px;font-size:11px;cursor:pointer;transition:all 0.2s;white-space:nowrap}
+.ai-quick-btn:hover{background:var(--blue);color:white}
+.ai-input-row{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+#ai-input{flex:1;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:12px;font-size:13px;font-family:'Space Grotesk',sans-serif;outline:none}
+#ai-input:focus{border-color:var(--blue)}
+#ai-send{background:var(--blue);color:white;border:none;width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:14px}
+#ai-send:hover{background:var(--accent);color:var(--bg)}
+#wa-float{position:fixed;bottom:24px;right:24px;z-index:500;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 20px rgba(37,211,102,0.4);cursor:pointer;transition:all 0.3s;text-decoration:none}
+#wa-float:hover{transform:scale(1.1)}
+#project-modal{position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:5000;display:none;align-items:center;justify-content:center;padding:20px}
+#project-modal.open{display:flex}
+.modal-content{background:var(--bg2);border:1px solid var(--border);border-radius:24px;max-width:700px;width:100%;max-height:90vh;overflow-y:auto}
+.modal-header{padding:32px 32px 0}
+.modal-body{padding:24px 32px 32px}
+.modal-close-btn{background:none;border:none;color:var(--text2);cursor:pointer;font-size:24px;float:right}
+#dev-modal{position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:9000;display:none;overflow:auto;padding:40px}
+#dev-modal.open{display:block}
+.dev-content{max-width:900px;margin:0 auto;font-family:'JetBrains Mono',monospace}
+.dev-header{color:var(--accent);font-size:24px;margin-bottom:32px}
+.dev-section{margin-bottom:32px}
+.dev-section h3{color:var(--blue);font-size:14px;margin-bottom:16px;text-transform:uppercase;letter-spacing:2px}
+.dev-block{background:#0a0a0a;border:1px solid #1a1a1a;border-radius:8px;padding:20px;color:#a0f0a0;font-size:12px;line-height:1.8;white-space:pre}
+.dev-close{position:fixed;top:24px;right:24px;background:var(--blue);color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-family:'JetBrains Mono',monospace}
+/* ADMIN */
+#admin-lock{position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:8500;display:none;align-items:center;justify-content:center}
+#admin-lock.open{display:flex}
+.lock-box{background:var(--bg2);border:1px solid var(--border);border-radius:24px;padding:48px;text-align:center;max-width:400px;width:100%}
+.lock-title{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:8px}
+.lock-sub{color:var(--text3);font-size:14px;margin-bottom:32px}
+.lock-input{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:14px 16px;border-radius:12px;font-size:18px;text-align:center;letter-spacing:6px;font-family:'JetBrains Mono',monospace;outline:none;margin-bottom:12px}
+.lock-input:focus{border-color:var(--blue)}
+.lock-error{color:#EF4444;font-size:13px;margin-bottom:12px;display:none}
+#admin-dashboard{position:fixed;inset:0;background:var(--bg);z-index:8000;display:none;flex-direction:row;overflow:hidden}
+#admin-dashboard.open{display:flex}
+.admin-sidebar{width:240px;min-width:240px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:24px 0;overflow-y:auto}
+.admin-logo{padding:0 24px 24px;border-bottom:1px solid var(--border);margin-bottom:16px}
+.admin-logo-text{font-family:'Syne',sans-serif;font-size:18px;font-weight:800}
+.admin-logo-text span{color:var(--blue)}
+.admin-logo-sub{font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-top:2px}
+.admin-nav-item{display:flex;align-items:center;gap:12px;padding:12px 24px;color:var(--text2);cursor:pointer;transition:all 0.2s;font-size:14px;font-weight:500;border-left:2px solid transparent;user-select:none}
+.admin-nav-item:hover,.admin-nav-item.active{color:var(--blue);background:var(--glass);border-left-color:var(--blue)}
+.a-icon{font-size:18px;width:24px;text-align:center}
+.a-badge{background:#EF4444;color:white;font-size:10px;padding:2px 7px;border-radius:50px;margin-left:auto;font-family:'JetBrains Mono',monospace}
+.admin-main{flex:1;overflow-y:auto;padding:32px}
+.admin-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:16px}
+.admin-topbar h1{font-family:'Syne',sans-serif;font-size:24px;font-weight:800}
+.admin-search{background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:10px 16px;border-radius:12px;font-size:14px;font-family:'Space Grotesk',sans-serif;outline:none;width:220px}
+.admin-search:focus{border-color:var(--blue)}
+.a-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+.a-stat{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:20px 24px}
+.a-stat-lbl{font-size:12px;color:var(--text3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.a-stat-num{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--blue)}
+.a-stat-sub{font-size:12px;color:var(--accent);margin-top:4px}
+.a-panel{display:none}
+.a-panel.active{display:block}
+.msg-tbl{width:100%;border-collapse:collapse}
+.msg-tbl th{text-align:left;padding:12px 16px;font-size:12px;color:var(--text3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--border)}
+.msg-tbl td{padding:14px 16px;border-bottom:1px solid var(--border);font-size:14px;vertical-align:middle}
+.msg-tbl tr:hover td{background:var(--glass)}
+.m-status{display:inline-flex;align-items:center;padding:4px 10px;border-radius:50px;font-size:11px;font-family:'JetBrains Mono',monospace}
+.m-status.unread{background:rgba(14,165,233,0.1);color:var(--blue)}
+.m-status.read{background:rgba(100,116,139,0.1);color:var(--text3)}
+.m-status.replied{background:rgba(0,255,209,0.1);color:var(--accent)}
+.m-btn{padding:6px 12px;border-radius:8px;border:none;cursor:pointer;font-size:12px;font-weight:600;font-family:'Space Grotesk',sans-serif}
+.m-btn.vw{background:var(--blue);color:white}
+.m-btn.dl{background:rgba(239,68,68,0.1);color:#EF4444;border:1px solid rgba(239,68,68,0.2)}
+.empty-st{text-align:center;padding:60px 20px;color:var(--text3);font-size:14px}
+.a-close-btn{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:#EF4444;padding:10px 20px;border-radius:12px;cursor:pointer;font-size:13px;font-weight:600;font-family:'Space Grotesk',sans-serif;width:100%;transition:all 0.2s}
+.a-close-btn:hover{background:#EF4444;color:white}
+#msg-detail-ov{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;display:none;align-items:center;justify-content:center;padding:20px}
+#msg-detail-ov.open{display:flex}
+.msg-detail-box{background:var(--bg2);border:1px solid var(--border);border-radius:24px;max-width:580px;width:100%;padding:32px}
+.d-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:700}
+.d-email{font-size:13px;color:var(--blue);margin-top:4px}
+.d-svc{display:inline-block;background:rgba(14,165,233,0.1);color:var(--blue);padding:4px 12px;border-radius:50px;font-size:12px;margin:16px 0;font-family:'JetBrains Mono',monospace}
+.d-body{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:16px;color:var(--text2);font-size:14px;line-height:1.7;margin-bottom:24px}
+.reply-area{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:12px;border-radius:12px;font-family:'Space Grotesk',sans-serif;font-size:14px;resize:none;height:100px;outline:none;margin-bottom:12px}
+.reply-area:focus{border-color:var(--blue)}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:40px 6vw;text-align:center}
+.footer-logo{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:16px}
+.footer-logo span{color:var(--blue)}
+.footer-text{color:var(--text3);font-size:14px}
+@media(max-width:900px){.about-grid,.contact-grid{grid-template-columns:1fr}.skills-grid,.projects-grid,.services-grid{grid-template-columns:1fr}.nav-links{display:none}#ai-chat{width:300px;right:-8px}.a-stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.hero-stats{gap:24px;flex-wrap:wrap}.hero-btns{flex-direction:column}.highlight-cards{grid-template-columns:1fr}section{padding:80px 5vw}.admin-sidebar{width:200px;min-width:200px}.admin-main{padding:16px}}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="logo-text">Renius<span>.</span></div>
+  <div id="loader-bar"><div id="loader-fill"></div></div>
+  <div class="loader-sub" id="loader-text">Initializing AI Systems...</div>
+</div>
+
+<canvas id="bg-canvas"></canvas>
+
+<nav>
+  <div class="nav-logo">RD<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="lang-toggle" id="langBtn">🇹🇿 SW</button>
+    <button class="theme-toggle" id="themeBtn">🌙</button>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-label">Available for Projects</div>
+  <h1 class="hero-name">Renius<br><span class="line2">Dionizi<span style="color:var(--accent)">.</span></span></h1>
+  <p class="hero-tagline">I build modern web systems, mobile applications and smart business solutions &mdash; powered by <span id="typed-text"></span></p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn-primary">View Projects &rarr;</a>
+    <a href="#" class="btn-outline" onclick="downloadCV();return false">&#11015; Download CV</a>
+    <a href="#contact" class="btn-hire">&#128188; Hire Me</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num" data-count="5">0</div><div class="stat-label">Projects Built</div></div>
+    <div class="stat"><div class="stat-num" data-count="3">0</div><div class="stat-label">Years Coding</div></div>
+    <div class="stat"><div class="stat-num" data-count="10">0</div><div class="stat-label">Technologies</div></div>
+    <div class="stat"><div class="stat-num" data-count="100">0</div><div class="stat-label">% Committed</div></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="sec-header reveal">
+    <span class="sec-label">Who I Am</span>
+    <h2 class="sec-title">About <span>Me</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-photo reveal" style="position:relative">
+      <div class="photo-frame">
+        <!-- PHOTO: save your photo as profile.jpg in the same folder as this file -->
+        <img src="IMG-20250923-WA0031.jpg" alt="Renius Dionizi"
+          style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block"
+          onerror="this.style.display='none';document.getElementById('pfb').style.display='flex'" />
+        <div id="pfb" class="photo-fallback" style="display:none">
+          <div style="font-size:70px">👨🏾‍💻</div>
+          <div style="font-size:12px;color:var(--text3);font-family:'JetBrains Mono',monospace;text-align:center;padding:0 16px">
+            Save your photo as<br><span style="color:var(--accent)">profile.jpg</span><br>in same folder
+          </div>
+        </div>
+      </div>
+      <div class="photo-badge">
+        <div style="font-size:28px;font-weight:800;font-family:'Syne',sans-serif">2026</div>
+        <div style="font-size:11px;opacity:0.8">Building Africa</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <p class="about-text">I'm <strong>Renius Dionizi</strong>, a passionate Full Stack Developer &amp; System Designer from 🇹🇿 Tanzania. Pursuing BSc in Information Technology, I specialize in scalable web systems, Android apps, and smart business automation.<br><br>My mission: <strong style="color:var(--accent)">build technology that solves real African problems.</strong></p>
+      <div class="highlight-cards">
+        <div class="h-card"><div class="h-card-icon">💻</div><div class="h-card-title">Web Developer</div></div>
+        <div class="h-card"><div class="h-card-icon">📱</div><div class="h-card-title">Android Developer</div></div>
+        <div class="h-card"><div class="h-card-icon">🗄</div><div class="h-card-title">DB Architect</div></div>
+      </div>
+      <div class="about-tags">
+        <span class="tag">Node.js</span><span class="tag">React</span><span class="tag">MySQL</span>
+        <span class="tag">Android</span><span class="tag">AI Integration</span><span class="tag">System Design</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sec-header reveal"><span class="sec-label">What I Know</span><h2 class="sec-title">Tech <span>Stack</span></h2><div class="sec-line"></div></div>
+  <div class="skills-grid">
+    <div class="skill-cat reveal"><div class="skill-cat-title"><span>01</span> Frontend</div>
+      <div class="skill-item"><div class="skill-name"><b>HTML5</b><span>95%</span></div><div class="skill-bar"><div class="skill-fill" data-w="95"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><b>CSS3 / Tailwind</b><span>88%</span></div><div class="skill-bar"><div class="skill-fill" data-w="88"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><b>JavaScript</b><span>82%</span></div><div class="skill-bar"><div class="skill-fill" data-w="82"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><b>React</b><span>75%</span></div><div class="skill-bar"><div class="skill-fill" data-w="75"></div></div></div>
+    </div>
+    <div class="skill-cat reveal"><div class="skill-cat-title"><span>02</span> Backend</div>
+      <div class="skill-item"><div class="skill-name"><b>Node.js</b><span>85%</span></div><div class="skill-bar"><div class="skill-fill" data-w="85"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><b>MySQL</b><span>90%</span></div><div class="skill-bar"><div class="skill-fill" data-w="90"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><b>REST APIs</b><span>80%</span></div><div class="skill-bar"><div class="skill-fill" data-w="80"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><b>PHP</b><span>70%</span></div><div class="skill-bar"><div class="skill-fill" data-w="70"></div></div></div>
+    </div>
+    <div class="skill-cat reveal"><div class="skill-cat-title"><span>03</span> Tools &amp; Mobile</div>
+      <div class="skill-item"><div class="skill-name"><b>Android Studio</b><span>78%</span></div><div class="skill-bar"><div class="skill-fill" data-w="78"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><b>Git &amp; GitHub</b><span>85%</span></div><div class="skill-bar"><div class="skill-fill" data-w="85"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><b>Photoshop</b><span>72%</span></div><div class="skill-bar"><div class="skill-fill" data-w="72"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><b>Kali Linux</b><span>68%</span></div><div class="skill-bar"><div class="skill-fill" data-w="68"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sec-header reveal"><span class="sec-label">What I've Built</span><h2 class="sec-title">Featured <span>Projects</span></h2><div class="sec-line"></div></div>
+  <div class="projects-grid" id="projects-grid"></div>
+</section>
+
+<section id="services">
+  <div class="sec-header reveal"><span class="sec-label">What I Offer</span><h2 class="sec-title">My <span>Services</span></h2><div class="sec-line"></div></div>
+  <div class="services-grid">
+    <div class="service-card reveal"><div class="service-icon">🌐</div><div class="service-title">Website Development</div><div class="service-desc">Full-stack web applications with modern UI, APIs, and database design. From landing pages to complex business systems.</div></div>
+    <div class="service-card reveal"><div class="service-icon">📱</div><div class="service-title">Mobile App Development</div><div class="service-desc">Native Android applications with clean architecture, offline support, and smooth user experience.</div></div>
+    <div class="service-card reveal"><div class="service-icon">⚙️</div><div class="service-title">Business Management Systems</div><div class="service-desc">Custom ERP, inventory, finance, and workflow management systems tailored to your business.</div></div>
+    <div class="service-card reveal"><div class="service-icon">🗄</div><div class="service-title">Database Design</div><div class="service-desc">Efficient, normalized, and scalable database architecture using MySQL and relational design principles.</div></div>
+    <div class="service-card reveal"><div class="service-icon">🤖</div><div class="service-title">AI Integration</div><div class="service-desc">Embed intelligent AI features into your products — chatbots, recommendation engines, automation.</div></div>
+    <div class="service-card reveal"><div class="service-icon">💡</div><div class="service-title">IT Consultation</div><div class="service-desc">Technical guidance, system architecture planning, and digital transformation strategy for businesses.</div></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="sec-header reveal"><span class="sec-label">My Journey</span><h2 class="sec-title">Experience &amp; <span>Education</span></h2><div class="sec-line"></div></div>
+  <div class="timeline">
+    <div class="timeline-item reveal"><div class="timeline-dot">🎓</div><div class="timeline-content"><div class="timeline-date">2024 — Present</div><div class="timeline-title">BSc Information Technology</div><div class="timeline-sub">University — Tanzania</div><div class="timeline-desc">Systems design, software engineering, databases, networking and AI fundamentals alongside real project building.</div></div></div>
+    <div class="timeline-item reveal"><div class="timeline-dot">💻</div><div class="timeline-content"><div class="timeline-date">2022 — Present</div><div class="timeline-title">Self-Taught Full Stack Developer</div><div class="timeline-sub">Independent Learning &amp; Projects</div><div class="timeline-desc">Built 5+ complete systems from scratch. Mastered Node.js, MySQL, Android development, and modern frontend technologies.</div></div></div>
+    <div class="timeline-item reveal"><div class="timeline-dot">💼</div><div class="timeline-content"><div class="timeline-date">2021 — 2023</div><div class="timeline-title">Business Management Background</div><div class="timeline-sub">Entrepreneurship &amp; Administration</div><div class="timeline-desc">Deep understanding of business operations and finance — directly shaping how I build business software solutions.</div></div></div>
+    <div class="timeline-item reveal"><div class="timeline-dot">🚀</div><div class="timeline-content"><div class="timeline-date">2024</div><div class="timeline-title">AI-Powered Development</div><div class="timeline-sub">Next Level Skills</div><div class="timeline-desc">Integrated AI APIs and built smart recommendation systems and AI-powered features for real-world applications.</div></div></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="sec-header reveal"><span class="sec-label">Get In Touch</span><h2 class="sec-title">Let's <span>Work Together</span></h2><div class="sec-line"></div></div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <h3>Ready to build something <span style="color:var(--accent)">great?</span></h3>
+      <p>Whether it's a web system, mobile app, or business automation — let's turn your idea into reality. Based in Tanzania, working globally.</p>
+      <div class="contact-items">
+        <div class="contact-item"><div class="contact-icon">📧</div><div><div class="contact-item-label">Email</div><div class="contact-item-value">leniustizanga@gmail.com</div></div></div>
+        <div class="contact-item"><div class="contact-icon">📱</div><div><div class="contact-item-label">WhatsApp / Phone</div><div class="contact-item-value">+255 768 180 902</div></div></div>
+        <div class="contact-item"><div class="contact-icon">📍</div><div><div class="contact-item-label">Location</div><div class="contact-item-value">Tanzania, Dar es salaam</div></div></div>
+      </div>
+      <div class="socials">
+        <a class="social-btn" href="#" title="GitHub">🐙</a>
+        <a class="social-btn" href="#" title="LinkedIn">💼</a>
+        <a class="social-btn" href="#" title="Twitter">🐦</a>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-group"><label>Your Name</label><input type="text" id="f-name" placeholder="e.g. LENIUS DENICE"></div>
+      <div class="form-group"><label>Email Address</label><input type="email" id="f-email" placeholder="leniustizanga@gmail.com"></div>
+      <div class="form-group">
+        <label>Service Needed</label>
+        <select id="f-service">
+          <option value="">Select a service...</option>
+          <option>Website Development</option>
+          <option>Mobile App</option>
+          <option>Business Management System</option>
+          <option>AI Integration</option>
+          <option>IT Consultation</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell me about your project</label>
+        <textarea id="f-message" placeholder="I need a system for..." oninput="aiSuggest(this.value)"></textarea>
+        <div class="ai-suggestion" id="ai-sug">🤖 AI Suggestion: <span id="sug-text"></span></div>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center" onclick="submitForm()">Send Message 🚀</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Renius<span>.</span></div>
+  <p class="footer-text">Built with OMUNJU TECHS in Tanzania &bull; 2026 &bull; All rights reserved</p>
+  <p class="footer-text" style="margin-top:8px;font-size:12px">
+    <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;color:var(--accent)">Ctrl+Shift+D</code> Dev Mode &nbsp;|&nbsp;
+    <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;color:var(--accent)">Ctrl+Shift+A</code> Admin Dashboard
+  </p>
+</footer>
+
+<!-- AI WIDGET -->
+<div id="ai-widget">
+  <div id="ai-chat">
+    <div class="ai-header">
+      <div class="ai-avatar">🤖</div>
+      <div><div class="ai-name">Ask Renius AI</div><div class="ai-status">Online</div></div>
+    </div>
+    <div class="ai-messages" id="ai-msgs"></div>
+    <div class="ai-quick">
+      <button class="ai-quick-btn" onclick="quickAsk('What can Renius build?')">What can he build?</button>
+      <button class="ai-quick-btn" onclick="quickAsk('Show me projects')">Projects</button>
+      <button class="ai-quick-btn" onclick="quickAsk('How much does it cost?')">Pricing</button>
+      <button class="ai-quick-btn" onclick="quickAsk('How to hire Renius?')">Hire him</button>
+    </div>
+    <div class="ai-input-row">
+      <input type="text" id="ai-input" placeholder="Ask anything..." onkeydown="if(event.key==='Enter')sendAI()">
+      <button id="ai-send" onclick="sendAI()">&#10148;</button>
+    </div>
+  </div>
+  <button id="ai-toggle" onclick="toggleAI()">🤖</button>
+</div>
+
+<a href="https://wa.me/255768180902" id="wa-float" target="_blank">💬</a>
+
+<!-- DEV MODE -->
+<div id="dev-modal">
+  <button class="dev-close" onclick="document.getElementById('dev-modal').classList.remove('open')">&#10005; Close</button>
+  <div class="dev-content">
+    <div class="dev-header">⚡ DEVELOPER MODE</div>
+    <div class="dev-section"><h3>Tech Stack</h3><div class="dev-block">FRONTEND:  HTML5 / CSS3 / JavaScript / React
+BACKEND:   Node.js / Express / PHP
+DATABASE:  MySQL (3NF normalized, indexed)
+MOBILE:    Android Studio (Java/Kotlin)
+AI:        Claude API / REST integrations
+TOOLS:     Git / GitHub / Figma / Kali Linux</div></div>
+    <div class="dev-section"><h3>API Routes</h3><div class="dev-block">GET    /api/v1/projects
+POST   /api/v1/contact
+POST   /api/v1/ai/chat
+GET    /api/v1/admin/messages  (auth required)</div></div>
+    <div class="dev-section"><h3>DB Schema</h3><div class="dev-block">users       id, name, email, role, created_at
+projects    id, title, tech, status, budget
+messages    id, name, email, service, msg, date, status
+analytics   id, page, event, ip_hash, timestamp</div></div>
+  </div>
+</div>
+
+<!-- PROJECT MODAL -->
+<div id="project-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <button class="modal-close-btn" onclick="closeProjectModal()">&#10005;</button>
+      <h2 id="modal-title" style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin-top:16px"></h2>
+      <div id="modal-tech" style="margin-top:12px"></div>
+    </div>
+    <div class="modal-body">
+      <p id="modal-desc" style="color:var(--text2);line-height:1.8;margin-bottom:24px"></p>
+      <div id="modal-feats"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOCK -->
+<div id="admin-lock">
+  <div class="lock-box">
+    <div style="font-size:56px;margin-bottom:20px">🔐</div>
+    <div class="lock-title">Admin Dashboard</div>
+    <div class="lock-sub">Enter admin password<br><span style="color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:12px">Default: renius2026</span></div>
+    <input type="password" class="lock-input" id="admin-pw" placeholder="password" maxlength="30" onkeydown="if(event.key==='Enter')checkPw()">
+    <div class="lock-error" id="pw-err">Wrong password. Try again.</div>
+    <button class="btn-primary" style="width:100%;justify-content:center;margin-bottom:10px" onclick="checkPw()">Enter Dashboard</button>
+    <button class="btn-outline" style="width:100%;justify-content:center" onclick="closeLock()">Cancel</button>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="admin-dashboard">
+  <div class="admin-sidebar">
+    <div class="admin-logo">
+      <div class="admin-logo-text">RD<span>.</span>Admin</div>
+      <div class="admin-logo-sub">Portfolio Dashboard</div>
+    </div>
+    <div class="admin-nav-item active" onclick="switchP('messages',this)"><span class="a-icon">💬</span> Messages <span class="a-badge" id="unread-badge">0</span></div>
+    <div class="admin-nav-item" onclick="switchP('analytics',this)"><span class="a-icon">📊</span> Analytics</div>
+    <div class="admin-nav-item" onclick="switchP('projects',this)"><span class="a-icon">🚀</span> Projects</div>
+    <div class="admin-nav-item" onclick="switchP('settings',this)"><span class="a-icon">⚙️</span> Settings</div>
+    <div style="padding:16px;margin-top:auto">
+      <button class="a-close-btn" onclick="closeAdmin()">&#10005; Exit Dashboard</button>
+    </div>
+  </div>
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <h1 id="panel-title">Messages</h1>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <input type="text" class="admin-search" placeholder="Search messages..." oninput="renderMsgs(this.value)">
+        <button class="btn-primary" style="padding:10px 20px;font-size:13px" onclick="clearAllMsgs()">Clear All</button>
+      </div>
+    </div>
+    <div class="a-stats">
+      <div class="a-stat"><div class="a-stat-lbl">Total</div><div class="a-stat-num" id="s-total">0</div><div class="a-stat-sub">All time</div></div>
+      <div class="a-stat"><div class="a-stat-lbl">Unread</div><div class="a-stat-num" id="s-unread" style="color:#EF4444">0</div><div class="a-stat-sub">Need attention</div></div>
+      <div class="a-stat"><div class="a-stat-lbl">Replied</div><div class="a-stat-num" id="s-replied" style="color:var(--accent)">0</div><div class="a-stat-sub">Done</div></div>
+      <div class="a-stat"><div class="a-stat-lbl">This Week</div><div class="a-stat-num" id="s-week">0</div><div class="a-stat-sub">New contacts</div></div>
+    </div>
+    <div id="a-messages" class="a-panel active">
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden">
+        <table class="msg-tbl">
+          <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Service</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="msg-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div id="a-analytics" class="a-panel">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:20px">Services Requested</div>
+          <div id="svc-chart"></div>
+        </div>
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:20px">Quick Stats</div>
+          <div id="a-info" style="color:var(--text2);font-size:14px;line-height:2.4"></div>
+        </div>
+      </div>
+    </div>
+    <div id="a-projects" class="a-panel">
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px">
+        <p style="color:var(--text2);margin-bottom:24px;font-size:14px">Projects on your portfolio:</p>
+        <div id="a-proj-list"></div>
+      </div>
+    </div>
+    <div id="a-settings" class="a-panel">
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px;max-width:480px">
+        <div class="form-group"><label>New Admin Password</label><input type="password" id="new-pw" placeholder="New password"></div>
+        <div class="form-group"><label>Confirm Password</label><input type="password" id="conf-pw" placeholder="Repeat password"></div>
+        <button class="btn-primary" onclick="saveSett()">Save Settings</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MESSAGE DETAIL -->
+<div id="msg-detail-ov">
+  <div class="msg-detail-box">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px">
+      <div><div class="d-name" id="d-name"></div><div class="d-email" id="d-email"></div></div>
+      <div id="d-date" style="text-align:right;font-size:12px;color:var(--text3);font-family:'JetBrains Mono',monospace"></div>
+    </div>
+    <div class="d-svc" id="d-svc"></div>
+    <div class="d-body" id="d-body"></div>
+    <textarea class="reply-area" id="reply-area" placeholder="Write reply here..."></textarea>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="m-btn dl" onclick="closeDet()">Close</button>
+      <button class="m-btn vw" style="background:var(--accent);color:var(--bg)" onclick="markRepl()">Mark Replied</button>
+      <button class="btn-primary" style="padding:8px 20px;font-size:13px" onclick="copyRpl()">Copy Reply</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+var PROJECTS = [
+  {id:1, icon:'\uD83D\uDD14', title:'Student Reminder App', desc:'Smart academic reminder system for students to track assignments, exams, and deadlines with push notifications.', tech:['Android','Java','SQLite','Firebase'], color:'#0EA5E9', features:['Assignment tracking','Exam countdown','Push notifications','Offline support']},
+  {id:2, icon:'\uD83D\uDED2', title:'City Market E-Commerce', desc:'Full e-commerce platform for local market vendors in Tanzania with product listings, orders, and payment integration.', tech:['Node.js','MySQL','HTML/CSS','JS'], color:'#00FFD1', features:['Vendor dashboard','Product catalog','Order management','Analytics']},
+  {id:3, icon:'\uD83D\uDCB0', title:'Vikoba Management System', desc:'Digital management system for traditional African savings groups (Vikoba/SACCOS) with member tracking and transactions.', tech:['PHP','MySQL','Bootstrap','AJAX'], color:'#F59E0B', features:['Member management','Contribution tracking','Loan processing','Financial reports']},
+  {id:4, icon:'\uD83D\uDCCD', title:'Nearby Services App', desc:'Location-based Android app that helps users discover services and businesses near them in real-time.', tech:['Android','Maps API','Node.js','MySQL'], color:'#A855F7', features:['GPS tracking','Service discovery','Reviews system','Real-time updates']},
+  {id:5, icon:'\uD83D\uDC9B', title:'Wallet App', desc:'Digital wallet application with balance management, transfers, transaction history, and multi-currency support.', tech:['Android','Java','REST API','MySQL'], color:'#EC4899', features:['Send & receive','Transaction history','PIN security','Statement export']}
+];
+
+var msgs = [];
+try { msgs = JSON.parse(localStorage.getItem('rd_msgs') || '[]'); } catch(e) { msgs = []; }
+var curDetId = null;
+
+// ============================================================
+// RENDER PROJECTS
+// ============================================================
+(function() {
+  var g = document.getElementById('projects-grid');
+  PROJECTS.forEach(function(p) {
+    var card = document.createElement('div');
+    card.className = 'project-card reveal';
+    card.onclick = function() { openProj(p.id); };
+    card.innerHTML = '<div class="project-img" style="background:linear-gradient(135deg,' + p.color + '18,' + p.color + '40)">'
+      + '<div style="font-size:60px">' + p.icon + '</div>'
+      + '<div class="project-overlay">'
+      + '<button class="btn-sm primary" onclick="event.stopPropagation();openProj(' + p.id + ')">Details</button>'
+      + '<button class="btn-sm outline" style="background:white;color:#0F172A" onclick="event.stopPropagation()">GitHub</button>'
+      + '</div></div>'
+      + '<div class="project-body">'
+      + '<div class="project-title">' + p.title + '</div>'
+      + '<div class="project-desc">' + p.desc.substring(0, 80) + '...</div>'
+      + '<div class="project-tech">' + p.tech.map(function(t) { return '<span class="tech-badge">' + t + '</span>'; }).join('') + '</div>'
+      + '<div class="project-links">'
+      + '<button class="btn-sm primary" onclick="event.stopPropagation();openProj(' + p.id + ')">Details</button>'
+      + '<button class="btn-sm outline" onclick="event.stopPropagation()">GitHub</button>'
+      + '</div></div>';
+    g.appendChild(card);
+    new IntersectionObserver(function(en) { if(en[0].isIntersecting) card.classList.add('visible'); }, {threshold:0.15}).observe(card);
+  });
+})();
+
+// ============================================================
+// LOADER
+// ============================================================
+var lm = ['Initializing AI...', 'Loading portfolio...', 'Almost ready...', 'Welcome!'];
+var li = 0;
+var lt = setInterval(function() {
+  li++;
+  if (li < lm.length) document.getElementById('loader-text').textContent = lm[li];
+}, 450);
+setTimeout(function() {
+  clearInterval(lt);
+  var l = document.getElementById('loader');
+  l.style.opacity = '0';
+  setTimeout(function() { l.style.display = 'none'; startAnim(); }, 500);
+}, 2100);
+
+// ============================================================
+// CANVAS BACKGROUND
+// ============================================================
+var cv = document.getElementById('bg-canvas');
+var ctx = cv.getContext('2d');
+var pts = [];
+function rsz() { cv.width = innerWidth; cv.height = innerHeight; }
+rsz();
+window.addEventListener('resize', rsz);
+for (var i = 0; i < 60; i++) {
+  pts.push({x: Math.random()*innerWidth, y: Math.random()*innerHeight, vx: (Math.random()-.5)*.3, vy: (Math.random()-.5)*.3, sz: Math.random()*2+.5, a: Math.random()*.5+.1});
+}
+function drawC() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  pts.forEach(function(p) {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > cv.width) p.vx *= -1;
+    if (p.y < 0 || p.y > cv.height) p.vy *= -1;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.sz, 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(14,165,233,' + p.a + ')'; ctx.fill();
+  });
+  for (var i = 0; i < pts.length; i++) {
+    for (var j = i+1; j < pts.length; j++) {
+      var d = Math.hypot(pts[i].x-pts[j].x, pts[i].y-pts[j].y);
+      if (d < 120) {
+        ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y);
+        ctx.strokeStyle = 'rgba(14,165,233,' + (0.06*(1-d/120)) + ')'; ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawC);
+}
+drawC();
+
+// ============================================================
+// TYPING EFFECT
+// ============================================================
+var words = ['AI.', 'the Future.', 'Africa.', 'innovation.'];
+var wi = 0, ci = 0, tp = true;
+function typeL() {
+  var el = document.getElementById('typed-text');
+  if (!el) return;
+  if (tp) {
+    if (ci < words[wi].length) { el.textContent += words[wi][ci++]; setTimeout(typeL, 80); }
+    else { tp = false; setTimeout(typeL, 2000); }
+  } else {
+    if (ci > 0) { el.textContent = words[wi].substring(0, --ci); setTimeout(typeL, 40); }
+    else { tp = true; wi = (wi+1) % words.length; setTimeout(typeL, 300); }
+  }
+}
+
+// ============================================================
+// COUNTERS
+// ============================================================
+function animC() {
+  document.querySelectorAll('[data-count]').forEach(function(el) {
+    var t = +el.dataset.count, c = 0, s = t/50;
+    var iv = setInterval(function() {
+      c = Math.min(c+s, t);
+      el.textContent = Math.floor(c) + (t === 100 ? '+' : '');
+      if (c >= t) clearInterval(iv);
+    }, 30);
+  });
+}
+
+// ============================================================
+// SCROLL REVEAL
+// ============================================================
+var ro = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      e.target.querySelectorAll('.skill-fill').forEach(function(b) { b.style.width = b.dataset.w + '%'; });
+    }
+  });
+}, {threshold: 0.15});
+document.querySelectorAll('.reveal').forEach(function(el) { ro.observe(el); });
+
+var so = new IntersectionObserver(function(entries) {
+  if (entries[0].isIntersecting) { animC(); so.disconnect(); }
+}, {threshold: 0.5});
+var hs = document.querySelector('.hero-stats');
+if (hs) so.observe(hs);
+
+function startAnim() { setTimeout(typeL, 300); }
+
+// ============================================================
+// THEME
+// ============================================================
+document.getElementById('themeBtn').addEventListener('click', function() {
+  var t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t;
+  this.textContent = t === 'dark' ? '\uD83C\uDF19' : '\u2600\uFE0F';
+});
+
+// ============================================================
+// AI CHAT
+// ============================================================
+var aiOpen = false;
+var KB = {
+  'build|make|create': 'Yes! I can build web systems, mobile apps, business management platforms, and AI-integrated solutions.',
+  'project|portfolio': 'Projects: Student Reminder App, City Market E-Commerce, Vikoba Management System, Nearby Services App, Wallet App.',
+  'cost|price|quote': 'Pricing: Websites from $200 | Mobile apps from $400 | Business systems from $600.',
+  'hire|contact|work': 'Fill the contact form below or WhatsApp me directly. I respond within 24 hours!',
+  'skill|know|tech': 'I use: Node.js, MySQL, React, Android (Java), HTML/CSS/JS, PHP, Git, and AI APIs.',
+  'tanzania|africa': 'Based in Tanzania, working globally. Remote collaboration is no problem!',
+  'ai|artificial': 'Yes! I integrate AI into real products \u2014 chatbots, recommendations, smart forms.'
+};
+function toggleAI() {
+  aiOpen = !aiOpen;
+  var c = document.getElementById('ai-chat');
+  if (aiOpen) {
+    c.classList.add('open');
+    if (!document.getElementById('ai-msgs').children.length) addMsg('bot', "Hello! I'm Renius's AI assistant. Ask about his skills, projects, or how to hire him!");
+  } else {
+    c.classList.remove('open');
+  }
+}
+function addMsg(r, t) {
+  var m = document.getElementById('ai-msgs');
+  var d = document.createElement('div');
+  d.className = 'ai-msg ' + r;
+  d.textContent = t;
+  m.appendChild(d);
+  m.scrollTop = m.scrollHeight;
+}
+function sendAI() {
+  var i = document.getElementById('ai-input'), q = i.value.trim();
+  if (!q) return;
+  addMsg('user', q); i.value = '';
+  setTimeout(function() { addMsg('bot', getR(q)); }, 600);
+}
+function quickAsk(q) { addMsg('user', q); setTimeout(function() { addMsg('bot', getR(q)); }, 500); }
+function getR(q) {
+  var l = q.toLowerCase();
+  for (var k in KB) {
+    if (k.split('|').some(function(x) { return l.includes(x); })) return KB[k];
+  }
+  return 'For details about "' + q + '", use the contact form and Renius will reply personally within 24 hours!';
+}
+
+// ============================================================
+// AI FORM SUGGEST
+// ============================================================
+function aiSuggest(v) {
+  var el = document.getElementById('ai-sug'), st = document.getElementById('sug-text');
+  if (v.length > 20) {
+    el.style.display = 'block';
+    if (/app|mobile/i.test(v)) st.textContent = 'Mobile app \u2014 2-4 weeks | From $400';
+    else if (/shop|store|commerce/i.test(v)) st.textContent = 'E-commerce \u2014 3-6 weeks | From $600';
+    else if (/system|management/i.test(v)) st.textContent = 'Business system \u2014 4-8 weeks | From $800';
+    else if (/website|landing/i.test(v)) st.textContent = 'Website \u2014 1-2 weeks | From $200';
+    else st.textContent = 'Custom project \u2014 contact for estimation';
+  } else {
+    el.style.display = 'none';
+  }
+}
+
+// ============================================================
+// PROJECT MODAL
+// ============================================================
+function openProj(id) {
+  var p = PROJECTS.find(function(x) { return x.id === id; });
+  if (!p) return;
+  document.getElementById('modal-title').textContent = p.icon + ' ' + p.title;
+  document.getElementById('modal-tech').innerHTML = p.tech.map(function(t) { return '<span class="tech-badge">' + t + '</span>'; }).join(' ');
+  document.getElementById('modal-desc').textContent = p.desc;
+  var featsHTML = '<strong style="color:var(--blue)">Key Features:</strong><br><br>';
+  p.features.forEach(function(f) {
+    featsHTML += '<div style="padding:8px 0;color:var(--text2);border-bottom:1px solid var(--border)">&#10003; ' + f + '</div>';
+  });
+  document.getElementById('modal-feats').innerHTML = featsHTML;
+  document.getElementById('project-modal').classList.add('open');
+}
+function closeProjectModal() { document.getElementById('project-modal').classList.remove('open'); }
+document.getElementById('project-modal').addEventListener('click', function(e) { if (e.target === this) closeProjectModal(); });
+
+// ============================================================
+// KEYBOARD SHORTCUTS
+// ============================================================
+document.addEventListener('keydown', function(e) {
+  if (e.ctrlKey && e.shiftKey && e.key === 'D') { e.preventDefault(); document.getElementById('dev-modal').classList.add('open'); }
+  if (e.ctrlKey && e.shiftKey && e.key === 'A') { e.preventDefault(); openLock(); }
+  if (e.key === 'Escape') {
+    document.getElementById('dev-modal').classList.remove('open');
+    closeProjectModal();
+    closeDet();
+  }
+});
+
+// ============================================================
+// CONTACT FORM
+// ============================================================
+function submitForm() {
+  var n = document.getElementById('f-name').value.trim();
+  var em = document.getElementById('f-email').value.trim();
+  var svc = document.getElementById('f-service').value;
+  var msg = document.getElementById('f-message').value.trim();
+  if (!n || !em || !msg) { alert('Please fill all fields!'); return; }
+  var m = {id: Date.now().toString(), name: n, email: em, service: svc || 'General Inquiry', message: msg, date: new Date().toISOString(), status: 'unread'};
+  msgs.push(m);
+  try { localStorage.setItem('rd_msgs', JSON.stringify(msgs)); } catch(e) {}
+  document.getElementById('f-name').value = '';
+  document.getElementById('f-email').value = '';
+  document.getElementById('f-service').value = '';
+  document.getElementById('f-message').value = '';
+  document.getElementById('ai-sug').style.display = 'none';
+  alert('Message sent! Renius will reply within 24 hours. (Admin: Ctrl+Shift+A)');
+}
+function downloadCV() { alert('CV coming soon! Contact via WhatsApp.'); }
+
+// ============================================================
+// ADMIN
+// ============================================================
+var PW_K = 'rd_adm_pw';
+
+function openLock() {
+  document.getElementById('admin-lock').classList.add('open');
+  setTimeout(function() { document.getElementById('admin-pw').focus(); }, 100);
+}
+function closeLock() {
+  document.getElementById('admin-lock').classList.remove('open');
+  document.getElementById('admin-pw').value = '';
+  document.getElementById('pw-err').style.display = 'none';
+}
+function checkPw() {
+  var entered = document.getElementById('admin-pw').value;
+  var correct = 'renius2026';
+  try { correct = localStorage.getItem(PW_K) || 'renius2026'; } catch(e) {}
+  if (entered === correct) { closeLock(); openAdmin(); }
+  else { document.getElementById('pw-err').style.display = 'block'; document.getElementById('admin-pw').value = ''; }
+}
+function openAdmin() {
+  try { msgs = JSON.parse(localStorage.getItem('rd_msgs') || '[]'); } catch(e) { msgs = []; }
+  document.getElementById('admin-dashboard').classList.add('open');
+  renderMsgs('');
+  updStats();
+  renderAProj();
+  renderAn();
+}
+function closeAdmin() { document.getElementById('admin-dashboard').classList.remove('open'); }
+
+function switchP(n, el) {
+  document.querySelectorAll('.a-panel').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.admin-nav-item').forEach(function(x) { x.classList.remove('active'); });
+  document.getElementById('a-' + n).classList.add('active');
+  el.classList.add('active');
+  var titles = {messages: 'Messages', analytics: 'Analytics', projects: 'Projects', settings: 'Settings'};
+  document.getElementById('panel-title').textContent = titles[n];
+}
+
+function updStats() {
+  try { msgs = JSON.parse(localStorage.getItem('rd_msgs') || '[]'); } catch(e) { msgs = []; }
+  var un = msgs.filter(function(m) { return m.status === 'unread'; }).length;
+  var rp = msgs.filter(function(m) { return m.status === 'replied'; }).length;
+  var wa = new Date(Date.now() - 7*24*60*60*1000);
+  var wk = msgs.filter(function(m) { return new Date(m.date) > wa; }).length;
+  document.getElementById('s-total').textContent = msgs.length;
+  document.getElementById('s-unread').textContent = un;
+  document.getElementById('s-replied').textContent = rp;
+  document.getElementById('s-week').textContent = wk;
+  document.getElementById('unread-badge').textContent = un;
+}
+
+function renderMsgs(f) {
+  try { msgs = JSON.parse(localStorage.getItem('rd_msgs') || '[]'); } catch(e) { msgs = []; }
+  var fl = (f || '').toLowerCase();
+  var fi = msgs.filter(function(m) {
+    return m.name.toLowerCase().includes(fl) || m.email.toLowerCase().includes(fl) || m.message.toLowerCase().includes(fl);
+  });
+  var tb = document.getElementById('msg-tbody');
+  if (!fi.length) {
+    tb.innerHTML = '<tr><td colspan="7"><div class="empty-st">' + (f ? 'No results.' : 'No messages yet. Submit the contact form to test!') + '</div></td></tr>';
+    return;
+  }
+  tb.innerHTML = '';
+  fi.forEach(function(m, i) {
+    var tr = document.createElement('tr');
+    var statusLabel = m.status === 'unread' ? 'Unread' : (m.status === 'replied' ? 'Replied' : 'Read');
+    tr.innerHTML = '<td style="color:var(--text3);font-family:monospace;font-size:12px">#' + (i+1) + '</td>'
+      + '<td style="font-weight:' + (m.status === 'unread' ? 700 : 400) + '">' + m.name + '</td>'
+      + '<td style="color:var(--text2);font-size:13px">' + m.email + '</td>'
+      + '<td><span style="background:rgba(14,165,233,.1);color:var(--blue);padding:3px 10px;border-radius:50px;font-size:11px;font-family:monospace">' + m.service + '</span></td>'
+      + '<td style="color:var(--text3);font-size:12px;font-family:monospace">' + fd(m.date) + '</td>'
+      + '<td><span class="m-status ' + m.status + '">' + statusLabel + '</span></td>'
+      + '<td><div style="display:flex;gap:8px"></div></td>';
+    var actions = tr.querySelector('div');
+    var vBtn = document.createElement('button');
+    vBtn.className = 'm-btn vw';
+    vBtn.textContent = 'View';
+    vBtn.onclick = (function(id) { return function() { viewMsg(id); }; })(m.id);
+    var dBtn = document.createElement('button');
+    dBtn.className = 'm-btn dl';
+    dBtn.textContent = 'Delete';
+    dBtn.onclick = (function(id) { return function() { delMsg(id); }; })(m.id);
+    actions.appendChild(vBtn);
+    actions.appendChild(dBtn);
+    tb.appendChild(tr);
+  });
+}
+
+function viewMsg(id) {
+  try { msgs = JSON.parse(localStorage.getItem('rd_msgs') || '[]'); } catch(e) {}
+  var m = msgs.find(function(x) { return x.id === id; });
+  if (!m) return;
+  curDetId = id;
+  if (m.status === 'unread') {
+    m.status = 'read';
+    try { localStorage.setItem('rd_msgs', JSON.stringify(msgs)); } catch(e) {}
+    updStats(); renderMsgs('');
+  }
+  document.getElementById('d-name').textContent = m.name;
+  document.getElementById('d-email').textContent = m.email;
+  document.getElementById('d-date').textContent = fd(m.date);
+  document.getElementById('d-svc').textContent = m.service;
+  document.getElementById('d-body').textContent = m.message;
+  document.getElementById('reply-area').value = 'Hi ' + m.name + ',\n\nThank you for reaching out about ' + m.service + '! I will get back to you shortly.\n\nBest regards,\nRenius Dionizi';
+  document.getElementById('msg-detail-ov').classList.add('open');
+}
+function closeDet() { document.getElementById('msg-detail-ov').classList.remove('open'); curDetId = null; }
+function markRepl() {
+  if (!curDetId) return;
+  try { msgs = JSON.parse(localStorage.getItem('rd_msgs') || '[]'); } catch(e) {}
+  var m = msgs.find(function(x) { return x.id === curDetId; });
+  if (m) {
+    m.status = 'replied';
+    try { localStorage.setItem('rd_msgs', JSON.stringify(msgs)); } catch(e) {}
+    updStats(); renderMsgs('');
+  }
+  closeDet();
+}
+function copyRpl() {
+  var text = document.getElementById('reply-area').value;
+  var btn = event.target;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(function() {
+      btn.textContent = 'Copied!'; setTimeout(function() { btn.textContent = 'Copy Reply'; }, 2000);
+    });
+  } else {
+    btn.textContent = 'Copied!'; setTimeout(function() { btn.textContent = 'Copy Reply'; }, 2000);
+  }
+}
+function delMsg(id) {
+  if (!confirm('Delete this message?')) return;
+  try { msgs = JSON.parse(localStorage.getItem('rd_msgs') || '[]'); } catch(e) {}
+  msgs = msgs.filter(function(m) { return m.id !== id; });
+  try { localStorage.setItem('rd_msgs', JSON.stringify(msgs)); } catch(e) {}
+  updStats(); renderMsgs('');
+}
+function clearAllMsgs() {
+  if (!confirm('Delete ALL messages? Cannot undo.')) return;
+  msgs = [];
+  try { localStorage.setItem('rd_msgs', '[]'); } catch(e) {}
+  updStats(); renderMsgs('');
+}
+
+function renderAProj() {
+  var el = document.getElementById('a-proj-list');
+  el.innerHTML = '';
+  PROJECTS.forEach(function(p) {
+    var div = document.createElement('div');
+    div.style.cssText = 'display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--border)';
+    div.innerHTML = '<span style="font-size:28px">' + p.icon + '</span>'
+      + '<div style="flex:1"><div style="font-weight:600">' + p.title + '</div>'
+      + '<div style="font-size:12px;color:var(--text3);margin-top:2px">' + p.tech.join(' \u00B7 ') + '</div></div>'
+      + '<span style="background:rgba(0,255,209,.1);color:var(--accent);padding:4px 12px;border-radius:50px;font-size:11px;font-family:monospace">Live</span>';
+    el.appendChild(div);
+  });
+}
+
+function renderAn() {
+  try { msgs = JSON.parse(localStorage.getItem('rd_msgs') || '[]'); } catch(e) {}
+  var co = {};
+  msgs.forEach(function(m) { co[m.service] = (co[m.service] || 0) + 1; });
+  var tot = msgs.length || 1;
+  var sc = document.getElementById('svc-chart');
+  var entries = Object.entries ? Object.entries(co) : Object.keys(co).map(function(k) { return [k, co[k]]; });
+  entries.sort(function(a, b) { return b[1] - a[1]; });
+  if (!entries.length) {
+    sc.innerHTML = '<div style="color:var(--text3);font-size:14px">No data yet. Submit a message to see analytics.</div>';
+  } else {
+    sc.innerHTML = '';
+    entries.forEach(function(e) {
+      var d = document.createElement('div');
+      d.style.marginBottom = '14px';
+      d.innerHTML = '<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">'
+        + '<span>' + e[0] + '</span><span style="color:var(--blue);font-family:monospace">' + e[1] + '</span></div>'
+        + '<div style="height:4px;background:var(--bg3);border-radius:4px">'
+        + '<div style="height:100%;width:' + Math.round(e[1]/tot*100) + '%;background:linear-gradient(90deg,var(--blue),var(--accent));border-radius:4px"></div></div>';
+      sc.appendChild(d);
+    });
+  }
+  var un = msgs.filter(function(m) { return m.status === 'unread'; }).length;
+  var rp = msgs.filter(function(m) { return m.status === 'replied'; }).length;
+  var top = entries[0] ? entries[0][0] : '\u2014';
+  document.getElementById('a-info').innerHTML = 'Total: <strong style="color:var(--blue)">' + msgs.length + '</strong><br>'
+    + 'Unread: <strong style="color:#EF4444">' + un + '</strong><br>'
+    + 'Replied: <strong style="color:var(--accent)">' + rp + '</strong><br>'
+    + 'Top service: <strong style="color:var(--blue)">' + top + '</strong>';
+}
+
+function saveSett() {
+  var p = document.getElementById('new-pw').value;
+  var c = document.getElementById('conf-pw').value;
+  if (!p) { alert('Enter a password!'); return; }
+  if (p !== c) { alert('Passwords do not match!'); return; }
+  try { localStorage.setItem(PW_K, p); } catch(e) {}
+  document.getElementById('new-pw').value = '';
+  document.getElementById('conf-pw').value = '';
+  alert('Password updated!');
+}
+
+function fd(iso) {
+  var d = new Date(iso);
+  return d.toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'})
+    + ' ' + d.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'});
+}
+</script>
+</body>
+</html>
